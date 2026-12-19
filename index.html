@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Across Campus — everything happening across our campus in one place: events, notices, job fairs, sports and more.">
+  <title>Across Campus · Connecting the campus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved light/dark theme before the page draws (Member 1) */
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem("ac_theme")); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <!-- Home page: Member 1 (Project Lead) -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <!-- Welcome section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-pill"><span aria-hidden="true">🎓</span> Your campus, connected</p>
+          <h1 id="hero-title">Everything happening <em>across campus</em>, in one place.</h1>
+          <p class="lead">No more digging through Instagram, emails, posters and group chats. Find events, save them to your schedule and register in seconds.</p>
+          <form class="hero-search" action="events.html" method="get" role="search">
+            <label for="hero-q" class="sr-only">Search events</label>
+            <input id="hero-q" name="q" type="search" placeholder="Search workshops, seminars, job fairs…">
+            <button type="submit" class="btn btn-sun">Search</button>
+          </form>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="events.html">Browse all events</a>
+            <a class="btn btn-outline-light" href="schedule.html">My Schedule</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-num" id="stat-upcoming">0</span><span class="stat-label">Upcoming events</span></div>
+            <div class="stat"><span class="stat-num" id="stat-week">0</span><span class="stat-label">This week</span></div>
+            <div class="stat"><span class="stat-num" id="stat-saved">0</span><span class="stat-label">You saved</span></div>
+          </div>
+          <h2>Coming up next</h2>
+          <ul class="mini-list" id="next-up"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Happening today banner -->
+    <div class="container">
+      <section class="today-banner" id="today-banner" aria-labelledby="today-title" aria-live="polite"></section>
+    </div>
+
+    <!-- Featured events -->
+    <section class="section" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Don't miss</p>
+            <h2 id="featured-title">Featured events</h2>
+          </div>
+          <a class="btn btn-ghost" href="events.html">See all events →</a>
+        </div>
+        <div class="grid grid-cards" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section-tight" aria-labelledby="how-title">
+      <div class="container">
+        <div class="how">
+          <h2 id="how-title" class="sr-only">How Across Campus works</h2>
+          <div class="how-step"><span class="how-num" aria-hidden="true">1</span><div><h3>Discover</h3><p>Every event, notice and fixture from every department, in one feed.</p></div></div>
+          <div class="how-step"><span class="how-num" aria-hidden="true">2</span><div><h3>Save</h3><p>Bookmark what you like and build your own schedule, with clash warnings.</p></div></div>
+          <div class="how-step"><span class="how-num" aria-hidden="true">3</span><div><h3>Show up</h3><p>Register in seconds and add it to your phone's calendar.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick links to categories -->
+    <section class="section section-alt" aria-labelledby="cats-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Quick links</p>
+            <h2 id="cats-title">Browse by category</h2>
+          </div>
+          <p>Jump straight to what you care about.</p>
+        </div>
+        <div class="grid grid-3" id="cat-grid"></div>
+      </div>
+    </section>
+
+    <!-- Notices + E-Sports promo -->
+    <section class="section" aria-labelledby="notices-title">
+      <div class="container grid grid-2">
+        <div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Latest notices</p>
+              <h2 id="notices-title">News &amp; notices</h2>
+            </div>
+            <a href="news.html">All notices →</a>
+          </div>
+          <div class="notice-mini" id="notice-mini"></div>
+        </div>
+        <aside class="promo" aria-labelledby="promo-title">
+          <div>
+            <p class="eyebrow" >E-Sports · Room 404, SAC</p>
+            <h2 id="promo-title">GTA VI Campus Showdown</h2>
+            <p>Registration is open. Watch the countdown and grab one of the limited slots.</p>
+            <a class="btn btn-light" href="esports.html">Register now</a>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="promo-days">–</span>
+            <span class="stat-label">days to go</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

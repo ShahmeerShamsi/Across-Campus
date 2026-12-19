@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Across Campus: our vision, how we make campus life easier, and how to contact the team.">
+  <title>About &amp; Contact · Across Campus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved light/dark theme before the page draws (Member 1) */
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem("ac_theme")); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <!-- About / Contact page: Member 1 (Project Lead) -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/about.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">About the project</p>
+        <h1>Across Campus</h1>
+        <p class="lead">Connecting the campus — one place for every event, notice, fixture and opportunity, so no student misses out again.</p>
+      </div>
+    </section>
+
+    <!-- Vision -->
+    <section class="section" aria-labelledby="vision-title">
+      <div class="container">
+        <div class="vision">
+          <p class="eyebrow">Our vision</p>
+          <h2 id="vision-title">A campus where no student misses out</h2>
+          <p>We imagine a campus where every student knows what's happening — every talk, fair, match and festival — and can be part of it with a single tap. Across Campus exists to connect students with opportunities, with each other, and with the people who organize campus life.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission + why -->
+    <section class="section-tight" aria-labelledby="mission-title">
+      <div class="container grid grid-2" style="align-items:start">
+        <div>
+          <p class="eyebrow">Our mission</p>
+          <h2 id="mission-title">Making campus life easier</h2>
+          <p>Students are busy. Back-to-back classes leave little time to scroll five group chats, check emails and walk past every notice board. Our mission is to give that time back: one trusted place to find, plan and join everything happening across campus.</p>
+          <p>For organizers, we help the right students hear about their events — so good events get the attendance they deserve.</p>
+        </div>
+        <div class="card card-pad">
+          <p class="eyebrow">Why we started</p>
+          <h3>The problem we saw</h3>
+          <ul style="margin:0">
+            <li><strong>Scattered information</strong> across Instagram, email, posters and group chats.</li>
+            <li><strong>Busy schedules</strong> with no time to check every platform.</li>
+            <li><strong>Poor visibility</strong> — posters get covered, emails get buried.</li>
+            <li><strong>No way to plan</strong> or spot clashes with your timetable.</li>
+            <li><strong>Lost opportunities</strong> and half-empty events.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we offer -->
+    <section class="section" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Built for students</p>
+            <h2 id="offer-title">How we make things easier for you</h2>
+          </div>
+          <p>Everything you need, wherever you are on campus.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card offer-card"><div class="offer-ico" aria-hidden="true">📍</div><h3>One place for everything</h3><p>Events, notices, job fairs, sports and e-sports — no more hunting across apps.</p></article>
+          <article class="card offer-card"><div class="offer-ico" aria-hidden="true">⚡</div><h3>Find it in seconds</h3><p>Search and filter by category or date to see only what matters to you.</p></article>
+          <article class="card offer-card"><div class="offer-ico" aria-hidden="true">⭐</div><h3>Your personal schedule</h3><p>Save events, get warned about clashes and add them to your phone's calendar.</p></article>
+          <article class="card offer-card"><div class="offer-ico" aria-hidden="true">✅</div><h3>Register in one step</h3><p>RSVP, sign up your team or enter a tournament without filling paper forms.</p></article>
+          <article class="card offer-card"><div class="offer-ico" aria-hidden="true">📌</div><h3>Never miss urgent news</h3><p>Pinned and urgent notices always stay at the top of the notice board.</p></article>
+          <article class="card offer-card"><div class="offer-ico" aria-hidden="true">📱</div><h3>Works on any device</h3><p>Check what's on from your phone between classes, or your laptop in the library.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section section-alt" aria-labelledby="team-title">
+      <div class="container">
+        <p class="eyebrow">The team</p>
+        <h2 id="team-title">Who built Across Campus</h2>
+        <div class="grid grid-4">
+          <article class="card team-card"><div class="avatar" style="background:var(--brand)" aria-hidden="true">M1</div><h3>Member 1</h3><p>Project Lead · Home, About &amp; shared layout</p></article>
+          <article class="card team-card"><div class="avatar" style="background:var(--c-workshop)" aria-hidden="true">M2</div><h3>Member 2</h3><p>Events, Event Details &amp; My Schedule</p></article>
+          <article class="card team-card"><div class="avatar" style="background:var(--teal)" aria-hidden="true">M3</div><h3>Member 3</h3><p>News &amp; Notices, Job Fairs &amp; Blogs</p></article>
+          <article class="card team-card"><div class="avatar" style="background:var(--c-seminar)" aria-hidden="true">M4</div><h3>Member 4</h3><p>Sports, E-Sports &amp; Organizers</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact + Submit event -->
+    <section class="section section-alt" aria-label="Contact">
+      <div class="container grid grid-2" style="align-items:start">
+        <!-- Contact form -->
+        <div class="card form-card" id="contact">
+          <p class="eyebrow">Contact</p>
+          <h2>Get in touch</h2>
+          <form id="contact-form" class="form" novalidate>
+            <div class="field">
+              <label for="c-name">Your name *</label>
+              <input id="c-name" name="name" type="text" autocomplete="name" required minlength="3" pattern="[A-Za-z .'\-]+" data-pattern="Use letters and spaces only.">
+            </div>
+            <div class="field">
+              <label for="c-email">Email *</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="c-subject">Subject *</label>
+              <select id="c-subject" name="subject" required>
+                <option value="">Choose…</option>
+                <option>General question</option>
+                <option>Report wrong event information</option>
+                <option>Suggest a feature</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-message">Message *</label>
+              <textarea id="c-message" name="message" required minlength="20" maxlength="500" aria-describedby="c-count"></textarea>
+              <p class="char-count" id="c-count">0 / 500</p>
+            </div>
+            <p class="form-summary" role="alert"></p>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </form>
+          <div class="success-box" id="contact-success" hidden tabindex="-1">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h3>Message sent</h3>
+            <p id="contact-success-text"></p>
+            <button type="button" class="btn btn-ghost" id="contact-again">Send another message</button>
+          </div>
+        </div>
+
+        <!-- Organizer call-to-action -->
+        <aside class="vision" aria-labelledby="org-cta-title">
+          <p class="eyebrow">For organizers</p>
+          <h2 id="org-cta-title">Running an event?</h2>
+          <p>Clubs, societies and departments can submit events to be featured on Across Campus and reach every student.</p>
+          <a class="btn btn-sun" href="organizers.html" style="position:relative;z-index:1">Go to the Organizers page</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
