@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student stories, event recaps and campus tips.">
+  <title>Blogs · Across Campus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved light/dark theme before the page draws (Shahmeer Shamsi) */
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem("ac_theme")); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <!-- Blogs page: Eman Aslam -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/blogs.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <div class="reading-progress" id="reading-progress" hidden></div>
+
+  <main id="main" tabindex="-1">
+    <!-- LIST VIEW -->
+    <div id="list-view">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Campus blog</p>
+          <h1>Stories from across campus</h1>
+          <p class="lead">Student stories, event recaps and practical campus tips — written by students, for students.</p>
+        </div>
+      </section>
+      <section class="section-tight">
+        <div class="container">
+          <form class="toolbar" style="grid-template-columns:1fr" role="search" aria-label="Search the blog" onsubmit="return false;">
+            <div class="field search-wrap">
+              <label for="blog-search">Search posts</label>
+              <input id="blog-search" type="search" placeholder="Search by title, author or topic…" autocomplete="off">
+            </div>
+          </form>
+          <div role="group" aria-label="Filter by type" class="chips" id="blog-chips"></div>
+          <div class="results-bar"><p id="blog-count" aria-live="polite"></p></div>
+          <div class="grid grid-cards" id="blog-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- READING VIEW (shown when the URL has ?post=b1) -->
+    <article id="read-view" hidden></article>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

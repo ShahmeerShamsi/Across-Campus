@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Upcoming campus job fairs: participating companies, dates and what to bring.">
+  <title>Job Fairs · Across Campus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved light/dark theme before the page draws (Shahmeer Shamsi) */
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem("ac_theme")); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <!-- Job Fairs page: Eman Aslam -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/jobs.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Careers</p>
+        <h1>Job Fairs</h1>
+        <p class="lead">Which companies are coming, when, and how to walk in prepared.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <form class="toolbar" style="grid-template-columns:2fr 1fr" role="search" aria-label="Find a company" onsubmit="return false;">
+          <div class="field search-wrap">
+            <label for="company-search">Find a company or role</label>
+            <input id="company-search" type="search" placeholder="e.g. Frontend, Banking, FreshMart" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sector">Sector</label>
+            <select id="sector"><option value="">All sectors</option></select>
+          </div>
+        </form>
+        <p class="muted" id="company-count" aria-live="polite"></p>
+        <div id="fairs"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="prep-title">
+      <div class="container grid grid-2">
+        <div>
+          <p class="eyebrow">Be ready</p>
+          <h2 id="prep-title">What to bring</h2>
+          <p class="muted">Tick items off as you pack. Your progress is saved on this device.</p>
+          <div class="progress" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="check-progress"><span></span></div>
+          <p id="check-text" class="muted" aria-live="polite"></p>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+        <div>
+          <p class="eyebrow">Tips from recruiters</p>
+          <h2>Make a strong first impression</h2>
+          <ol class="tips-list">
+            <li><strong>Research first.</strong> Pick your top five companies and read what they do before the fair.</li>
+            <li><strong>Lead with projects.</strong> Mention a real project — like a group website on GitHub — in your introduction.</li>
+            <li><strong>Ask a good question.</strong> “What does an intern work on in the first month?” beats “Are you hiring?”</li>
+            <li><strong>Collect contacts.</strong> Note the recruiter's name and follow up on LinkedIn within 48 hours.</li>
+            <li><strong>Get your CV checked.</strong> Attend the <a href="event-details.html?id=e108">Resume &amp; LinkedIn Clinic</a> before the fair.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Campus news and official notices, with pinned and urgent announcements first.">
+  <title>News &amp; Notices · Across Campus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved light/dark theme before the page draws (Shahmeer Shamsi) */
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem("ac_theme")); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <!-- News & Notices page: Eman Aslam -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/news.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Notice board</p>
+        <h1>News &amp; Notices</h1>
+        <p class="lead">The campus notice board that never gets covered up. Pinned and urgent notices always stay on top.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container" style="max-width:900px">
+        <form class="toolbar" style="grid-template-columns:2fr 1fr" role="search" aria-label="Filter notices" onsubmit="return false;">
+          <div class="field search-wrap">
+            <label for="news-search">Search notices</label>
+            <input id="news-search" type="search" placeholder="Search fees, exams, transport…" autocomplete="off">
+          </div>
+          <div class="field">
+            <span class="label" id="urgent-label">Show</span>
+            <label class="check-inline" style="min-height:44px"><input type="checkbox" id="urgent-only"> Urgent only</label>
+          </div>
+        </form>
+
+        <div role="group" aria-label="Filter by category" class="chips" id="news-chips"></div>
+
+        <div class="results-bar">
+          <p id="news-count" aria-live="polite"></p>
+        </div>
+
+        <div id="news-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
