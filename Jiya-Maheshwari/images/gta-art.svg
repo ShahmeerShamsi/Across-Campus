@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">
+  <!-- Original illustration: sunset city skyline (not official game art) -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a0b4d"/><stop offset=".55" stop-color="#c2185b"/><stop offset="1" stop-color="#ff9e45"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a1b9a"/><stop offset="1" stop-color="#1a0b33"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="300" fill="url(#sky)"/>
+  <circle cx="320" cy="205" r="78" fill="#ffd166"/>
+  <g fill="#c2185b" opacity=".9"><rect x="240" y="170" width="160" height="5"/><rect x="250" y="184" width="140" height="6"/><rect x="262" y="199" width="116" height="7"/></g>
+  <g fill="#1d0b35">
+    <rect x="40" y="150" width="38" height="90"/><rect x="84" y="120" width="30" height="120"/><rect x="120" y="165" width="44" height="75"/>
+    <rect x="170" y="135" width="26" height="105"/><rect x="430" y="140" width="34" height="100"/><rect x="470" y="110" width="28" height="130"/>
+    <rect x="504" y="160" width="46" height="80"/><rect x="556" y="128" width="30" height="112"/><rect x="592" y="170" width="40" height="70"/>
+  </g>
+  <g fill="#ff4fa3" opacity=".75">
+    <rect x="90" y="132" width="5" height="5"/><rect x="102" y="150" width="5" height="5"/><rect x="476" y="124" width="5" height="5"/><rect x="486" y="150" width="5" height="5"/><rect x="562" y="140" width="5" height="5"/>
+  </g>
+  <rect y="240" width="640" height="60" fill="url(#sea)"/>
+  <g stroke="#ffd166" stroke-opacity=".5" stroke-width="3"><line x1="270" y1="252" x2="370" y2="252"/><line x1="290" y1="266" x2="350" y2="266"/><line x1="305" y1="280" x2="335" y2="280"/></g>
+  <g fill="#14062a">
+    <path d="M18 300 C22 240 26 210 34 185 L40 187 C33 212 30 245 30 300Z"/>
+    <path d="M34 186 C10 176 -6 182 -14 194 C6 184 20 186 34 190Z M34 186 C52 168 74 168 86 178 C66 174 50 178 36 190Z M34 186 C28 162 34 148 44 140 C40 158 40 172 38 188Z M34 186 C56 186 70 196 74 210 C60 198 48 194 34 190Z M34 186 C14 196 6 210 6 222 C14 206 24 198 36 190Z"/>
+    <path d="M612 300 C608 250 604 222 596 200 L590 202 C597 226 600 255 600 300Z"/>
+    <path d="M596 201 C620 190 638 196 646 208 C626 198 610 200 596 205Z M596 201 C578 184 556 184 544 194 C564 190 580 194 594 205Z M596 201 C602 178 596 164 586 156 C590 174 590 188 592 203Z M596 201 C576 202 562 212 558 226 C572 214 584 210 596 205Z"/>
+  </g>
+</svg>

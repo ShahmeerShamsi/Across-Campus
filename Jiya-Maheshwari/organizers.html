@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="For clubs, societies and departments: submit your event to Across Campus and reach every student.">
+  <title>Organizers · Across Campus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved light/dark theme before the page draws (Shahmeer Shamsi) */
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem("ac_theme")); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <!-- Organizers page: Jiya Maheshwari -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/organizers.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">For organizers</p>
+        <h1>Get your event in front of every student</h1>
+        <p class="lead">Clubs, societies and departments: submit your event once and it reaches students on the Events page, in their schedules and on the home page.</p>
+        <a class="btn btn-sun" href="#submit-event">Submit an event</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-org-title">
+      <div class="container grid grid-2" style="align-items:start">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-org-title">From form to full house</h2>
+          <ol class="steps">
+            <li><div><strong>Submit your event</strong><p>Fill in the form with the date, time, venue and a short description.</p></div></li>
+            <li><div><strong>We review it</strong><p>The Student Affairs team checks the details, usually within two working days.</p></div></li>
+            <li><div><strong>It goes live</strong><p>Approved events appear on the Events page and can be saved and registered for.</p></div></li>
+            <li><div><strong>Students show up</strong><p>Students get clash warnings and calendar reminders, so fewer empty seats.</p></div></li>
+          </ol>
+        </div>
+        <div class="card card-pad">
+          <h3>Tips for a great listing</h3>
+          <ul style="margin:0">
+            <li><strong>Clear title:</strong> say what it is, e.g. “Resume Clinic for Final-Year Students”.</li>
+            <li><strong>Exact venue:</strong> use building names students know, such as “Lab 102, CCSIS Building”, “Auditorium, CBM Building”, “SSK Building” or “SAC: Student Activity Center”.</li>
+            <li><strong>Why attend:</strong> the first line of your description should answer “what do I get?”.</li>
+            <li><strong>Submit early:</strong> at least one week ahead gives students time to plan.</li>
+            <li><strong>Tickets?</strong> Mention the price and where to buy in the description.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="submit-event" aria-labelledby="submit-title">
+      <div class="container grid grid-2" style="align-items:start">
+        <div class="card form-card">
+          <p class="eyebrow">Submit an event</p>
+          <h2 id="submit-title">Event details</h2>
+          <form id="event-form" class="form" novalidate>
+            <div class="field">
+              <label for="s-title">Event title *</label>
+              <input id="s-title" name="title" type="text" required minlength="5" maxlength="80">
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="s-category">Category *</label>
+                <select id="s-category" name="category" required><option value="">Choose…</option></select>
+              </div>
+              <div class="field">
+                <label for="s-date">Date *</label>
+                <input id="s-date" name="date" type="date" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="s-start">Start time *</label>
+                <input id="s-start" name="start" type="time" required>
+              </div>
+              <div class="field">
+                <label for="s-end">End time *</label>
+                <input id="s-end" name="end" type="time" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="s-venue">Venue *</label>
+              <input id="s-venue" name="venue" type="text" required minlength="3" list="venue-list" placeholder="e.g. SSK Building">
+              <datalist id="venue-list">
+                <option value="Auditorium, CBM Building">
+                <option value="Lab 102, CCSIS Building">
+                <option value="SSK Building">
+                <option value="Basketball Court">
+                <option value="Badminton Court">
+                <option value="SAC: Student Activity Center">
+                <option value="Open Air Theatre">
+                <option value="Main Lawn">
+              </datalist>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="s-org">Club / department *</label>
+                <input id="s-org" name="organizer" type="text" required minlength="3">
+              </div>
+              <div class="field">
+                <label for="s-seats">Expected attendees *</label>
+                <input id="s-seats" name="seats" type="number" required min="5" max="2000" inputmode="numeric">
+              </div>
+            </div>
+            <div class="field">
+              <label for="s-email">Organizer email *</label>
+              <input id="s-email" name="email" type="email" required>
+            </div>
+            <div class="field">
+              <label for="s-desc">Description *</label>
+              <textarea id="s-desc" name="description" required minlength="30" maxlength="600"></textarea>
+            </div>
+            <p class="form-summary" role="alert"></p>
+            <button type="submit" class="btn btn-primary">Submit for review</button>
+          </form>
+          <div class="success-box" id="event-success" hidden tabindex="-1">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h3>Event submitted</h3>
+            <p id="event-success-text"></p>
+            <button type="button" class="btn btn-ghost" id="event-again">Submit another event</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size:1.4rem">Your submissions</h2>
+          <p class="muted">Saved on this device, with their review status.</p>
+          <ul class="reg-list" id="submission-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
