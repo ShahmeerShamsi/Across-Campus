@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">
+  <!-- Original illustration: football pitch under floodlights (not official game art) -->
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06213f"/><stop offset="1" stop-color="#0a4f6e"/></linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f9d55"/><stop offset="1" stop-color="#0b6b3a"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="300" fill="url(#night)"/>
+  <circle cx="90" cy="40" r="70" fill="url(#glow)"/><circle cx="550" cy="40" r="70" fill="url(#glow)"/>
+  <g fill="#e8f4ff"><rect x="80" y="30" width="22" height="12" rx="2"/><rect x="540" y="30" width="22" height="12" rx="2"/></g>
+  <g fill="#0b2a4a"><rect x="89" y="42" width="4" height="80"/><rect x="549" y="42" width="4" height="80"/></g>
+  <path d="M0 140 Q320 110 640 140 L640 300 L0 300Z" fill="url(#grass)"/>
+  <g fill="#ffffff" opacity=".07"><path d="M80 300 L150 132 L200 128 L150 300Z"/><path d="M260 300 L280 123 L330 122 L330 300Z"/><path d="M430 300 L400 124 L450 127 L510 300Z"/></g>
+  <g fill="none" stroke="#e9fff1" stroke-opacity=".85" stroke-width="3">
+    <path d="M30 160 Q320 128 610 160 L640 300 L0 300Z"/>
+    <line x1="320" y1="126" x2="320" y2="300"/>
+    <ellipse cx="320" cy="205" rx="80" ry="32"/>
+  </g>
+  <circle cx="320" cy="205" r="4" fill="#e9fff1"/>
+  <g transform="translate(400 238)">
+    <circle r="26" fill="#ffffff"/>
+    <path d="M0 -10 L9.5 -3 L6 8 L-6 8 L-9.5 -3Z" fill="#12263f"/>
+    <path d="M0 -26 L0 -10 M9.5 -3 L24 -8 M6 8 L15 21 M-6 8 L-15 21 M-9.5 -3 L-24 -8" stroke="#12263f" stroke-width="2.5"/>
+    <ellipse cx="4" cy="30" rx="24" ry="5" fill="#000" opacity=".25"/>
+  </g>
+</svg>
