@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Full details of a campus event with RSVP and bookmark options.">
+  <title>Event details · Across Campus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved light/dark theme before the page draws (Shahmeer Shamsi) */
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem("ac_theme")); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <!-- Event Details page: Neeraj Kumar -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/details.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <div id="detail-root">
+      <section class="page-hero"><div class="container"><p>Loading event…</p></div></section>
+    </div>
+
+    <section class="section" aria-labelledby="related-title" id="related-section" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="related-title">You might also like</h2>
+          <a href="events.html">All events →</a>
+        </div>
+        <div class="grid grid-cards" id="related-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

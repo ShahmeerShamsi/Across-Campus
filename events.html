@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse every campus event with live search, category and date filters and sorting.">
+  <title>Events · Across Campus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved light/dark theme before the page draws (Shahmeer Shamsi) */
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem("ac_theme")); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <!-- Events page: Neeraj Kumar -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/events.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">All events</p>
+        <h1>Find something to go to</h1>
+        <p class="lead">Search by name, venue or organizer, filter by category and date, then save events to your schedule.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <form class="toolbar" id="filters" role="search" aria-label="Filter events" onsubmit="return false;">
+          <div class="field search-wrap">
+            <label for="search">Search events</label>
+            <input id="search" type="search" placeholder="Try “career”, “Auditorium A”, “coding”…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="date-filter">When</label>
+            <select id="date-filter">
+              <option value="upcoming">All upcoming</option>
+              <option value="today">Today</option>
+              <option value="week">Next 7 days</option>
+              <option value="month">Next 30 days</option>
+              <option value="custom">Pick a date…</option>
+              <option value="past">Past events</option>
+              <option value="all">Everything</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+              <option value="date-asc">Date: soonest first</option>
+              <option value="date-desc">Date: latest first</option>
+              <option value="title">Title: A–Z</option>
+              <option value="popular">Most popular</option>
+              <option value="seats">Most seats left</option>
+            </select>
+          </div>
+          <div class="field custom-date" id="custom-date-wrap" hidden>
+            <label for="custom-date">Date</label>
+            <input id="custom-date" type="date">
+          </div>
+        </form>
+
+        <div role="group" aria-label="Filter by category" class="chips" id="category-chips"></div>
+
+        <div class="results-bar">
+          <p id="result-count" aria-live="polite">Loading events…</p>
+          <button type="button" class="btn btn-ghost btn-small" id="reset">Clear filters</button>
+        </div>
+
+        <div class="grid grid-cards" id="event-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
